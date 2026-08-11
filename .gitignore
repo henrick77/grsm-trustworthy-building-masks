@@ -1,0 +1,11 @@
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+data/
+build/
+dist/
+*.zip
+*.tar
+*.tar.gz
+*.7z

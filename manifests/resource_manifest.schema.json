@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/henrick77/grsm-trustworthy-building-masks/blob/main/manifests/resource_manifest.schema.json",
+  "title": "GRSM building-mask operation record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "operation_id",
+    "dataset_id",
+    "subset_id",
+    "sample_id",
+    "operation_type",
+    "input_view",
+    "output_view",
+    "input_sha256",
+    "output_sha256",
+    "review_decision"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "operation_id": {"type": "string"},
+    "dataset_id": {"type": "string"},
+    "subset_id": {"type": "string"},
+    "sample_id": {"type": "string"},
+    "source_version": {"type": ["string", "null"]},
+    "source_split": {"type": ["string", "null"]},
+    "native_target": {
+      "enum": [
+        "roof",
+        "ground_footprint",
+        "visible_building",
+        "semantic_building",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "operation_type": {
+      "enum": ["defect_correction", "target_conversion", "no_intervention"]
+    },
+    "input_view": {
+      "enum": ["native", "corrected_native"]
+    },
+    "output_view": {
+      "enum": ["corrected_native", "harmonized_derived", "none"]
+    },
+    "parent_operation_id": {"type": ["string", "null"]},
+    "issue_codes": {
+      "type": "array",
+      "items": {"enum": ["OFF", "OMI", "BND+", "BND-", "COM", "TOP"]},
+      "uniqueItems": true
+    },
+    "evidence_status": {
+      "enum": ["source-reported", "observed-by-us", "confirmed", "ambiguous"]
+    },
+    "input_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "output_sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"},
+    "tool_name": {"type": ["string", "null"]},
+    "tool_version": {"type": ["string", "null"]},
+    "configuration_sha256": {"type": ["string", "null"]},
+    "editor_action": {
+      "enum": ["accept", "modify", "redraw", "reject", "abstain"]
+    },
+    "review_decision": {
+      "enum": ["accepted", "rejected", "abstained"]
+    },
+    "reviewer_id": {"type": ["string", "null"]},
+    "reviewed_at_utc": {"type": ["string", "null"], "format": "date-time"},
+    "notes": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}
